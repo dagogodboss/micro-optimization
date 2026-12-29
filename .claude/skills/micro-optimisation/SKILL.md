@@ -12,17 +12,18 @@ Find and prove the highest-value performance improvements in the system, includi
 
 This is a disciplined engineering workflow, not a code golf exercise. The objective is better measured system behaviour while preserving every required observable behaviour, business rule, security property, reliability guarantee, and compatibility contract.
 
-## Required reading
+## Start here: profile, rank, todo
 
-Before a substantial run, read:
+When the user asks what is slow, asks for a ranked checklist, or says a 10x is hiding, follow references/flame-graph-to-todo.md first. It records a profile, ranks it with scripts/rank_profile.py, tests whether the hoped-for speedup is arithmetically possible, and turns the ranking into the todo list. It needs no swarm and changes no source.
 
-1. references/swarm-orchestration.md
-2. references/behavior-preservation.md
-3. references/profiling-and-benchmarking.md
-4. references/optimization-catalog.md
-5. references/runtime-playbooks.md when the language/runtime is known
+Then work the todo from the top through Phases 1 to 6.
 
-Read templates/experiment-plan.md and templates/experiment-log.md when preparing an experiment session.
+## Read when needed
+
+- Recording or reading a profile: references/flame-graph-to-todo.md, then references/profiling-and-benchmarking.md for benchmark design.
+- Choosing a fix: references/optimization-catalog.md and the matching section of references/runtime-playbooks.md.
+- Before the first source edit: references/behavior-preservation.md, references/swarm-orchestration.md and templates/experiment-plan.md.
+- During experiments: templates/experiment-log.md.
 
 ## Non-negotiable rules
 
@@ -63,7 +64,9 @@ Before changing anything:
 
 If the working tree is dirty, do not reset, clean, stash, or overwrite it. Use a separate worktree only when the target code and required context can be represented safely from a known commit. If uncommitted changes affect the target path or its invariants, stop autonomous edits and preserve the changes for explicit handling.
 
-## Phase 1 — Mandatory specialist swarm
+## Phase 1 — Specialist swarm (required before source edits)
+
+Audit-only runs skip this phase.
 
 Delegate independent investigations before implementation. Use 4–7 specialists for a normal optimization campaign and scale to 8–10 only when the system spans genuinely separate domains. Do not spawn an unbounded swarm.
 
@@ -121,7 +124,7 @@ Do not take the best of a few runs as the sole evidence. Use repeated samples, p
 
 ## Phase 3 — Diagnose and prioritize
 
-Build a ranked bottleneck backlog with no more than 10 top items initially. Rank by expected system impact, evidence strength, frequency, cost to fix, blast radius, and regression risk—not by how clever the fix looks.
+Build a ranked bottleneck backlog with no more than 10 top items initially, starting from the scripts/rank_profile.py output when a CPU profile exists. This backlog is the todo list. Rank by expected system impact, evidence strength, frequency, cost to fix, blast radius, and regression risk—not by how clever the fix looks.
 
 For every item include:
 
@@ -147,7 +150,7 @@ For each selected hypothesis:
 3. Add or extend tests for missing boundary cases without modifying existing evaluation tests or baseline fixtures.
 4. Implement one coherent change. Avoid unrelated formatting, refactors, dependency upgrades, or drive-by fixes.
 5. Run targeted tests, type checks, static analysis, security checks, and the full relevant test suite. Run equivalence/property tests where appropriate.
-6. Run the benchmark under the same conditions as baseline. Collect raw samples and every secondary metric.
+6. Run the benchmark under the same conditions as baseline. Collect raw samples and every secondary metric. Check the output of the benchmarked run itself against the baseline's, on real inputs: a faster run that computes wrong values, skips work or returns `NaN` is a rejected candidate, not a win.
 7. Have the independent Business-Logic Police inspect the diff against the invariant matrix. Have the Test-Integrity Police confirm evaluation assets were not weakened. Have the Adversarial Reviewer inspect the complete diff. Have the Benchmark Statistician assess signal versus noise.
 8. Keep only if correctness gates pass, the primary metric improves beyond the measured noise/practical threshold, and no protected secondary metric regresses beyond budget. Otherwise discard the candidate in its isolated worktree and record why.
 9. Commit a kept, coherent change with its metric evidence. Update the experiment log. Do not rewrite history or force-push.
@@ -201,6 +204,9 @@ Never claim 10x unless the measured result demonstrates 10x on the declared work
 
 ## Reference files
 
+- Profile to ranked todo: references/flame-graph-to-todo.md
+- Profile ranker: scripts/rank_profile.py
+- Protected-file tripwire: scripts/check_protected_files.py
 - Optimization techniques: references/optimization-catalog.md
 - Profiling, flame graphs, and measurement: references/profiling-and-benchmarking.md
 - Behaviour and business-logic protection: references/behavior-preservation.md

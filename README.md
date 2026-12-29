@@ -41,6 +41,15 @@ After installation, invoke it in Claude Code with:
 
 You can also ask Claude Code to optimize a profile, hot path, endpoint, query, build, or workload. The skill description is designed for automatic matching.
 
+## Profile to todo list
+
+Record a CPU profile, then rank it:
+
+    node --cpu-prof --cpu-prof-dir=prof app.js
+    python3 ~/.claude/skills/micro-optimisation/scripts/rank_profile.py "$(ls -t prof/*.cpuprofile | head -1)" --target 10
+
+The output is a Markdown checklist, worst self time first. Each item shows the most the program could speed up if that function cost nothing, and the header shows how many functions hold enough time for a 10x. It also reads folded stacks and Python cProfile files.
+
 ## Swarm roles
 
 The parent session is the Orchestrator. Specialist profiles are provided for:
@@ -64,11 +73,11 @@ The Python guardrail script detects modifications/deletions to existing test/fix
 
 Example from the target repository:
 
-    python scripts/check_protected_files.py --base-ref origin/main
+    python3 ~/.claude/skills/micro-optimisation/scripts/check_protected_files.py --base-ref origin/main
 
 To additionally protect a benchmark harness:
 
-    python scripts/check_protected_files.py --base-ref origin/main --protected-path performance/bench_quick.rb
+    python3 ~/.claude/skills/micro-optimisation/scripts/check_protected_files.py --base-ref origin/main --protected-path performance/bench_quick.rb
 
 Or create .micro-optimisation/protected-paths.txt in the target project, one exact path or directory prefix per line.
 
@@ -81,7 +90,8 @@ The checker is a tripwire, not tamper-proof enforcement. Protect it through bran
 - .claude/skills/micro-optimisation/templates/ — experiment plan and append-only log templates.
 - .claude/agents/ — isolated specialist agent profiles.
 - scripts/check_protected_files.py — protected-baseline tripwire.
-- tests/ — self-tests for the tripwire.
+- scripts/rank_profile.py — turns a CPU profile into a ranked todo list.
+- tests/ — self-tests for the scripts and installer.
 - SOURCES.md — research references and interpretation notes.
 
 ## Important limitations

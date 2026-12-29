@@ -86,6 +86,9 @@ mkdir -p "$CLAUDE_HOME/skills" "$TARGET_AGENTS"
 if [[ "$SOURCE_SKILL" != "$TARGET_SKILL" ]]; then
   mkdir -p "$TARGET_SKILL"
   cp -R "$SOURCE_SKILL/." "$TARGET_SKILL/"
+  mkdir -p "$TARGET_SKILL/scripts"
+  cp "$ROOT/scripts/"*.py "$TARGET_SKILL/scripts/"
+  cp "$ROOT/SOURCES.md" "$TARGET_SKILL/"
 fi
 
 agent_count=0
