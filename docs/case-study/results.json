@@ -1,0 +1,85 @@
+{
+  "note": "Key numbers from a private project, copied from its result files and logs. The app times come from the written record, because their raw timings were not saved. null in a loss list means NaN.",
+  "environment": {
+    "gpu": "2x Tesla T4",
+    "torch": "2.11.0+cu130",
+    "app": "Apple M1"
+  },
+  "startup_seconds": {
+    "before": 4119,
+    "after": 85,
+    "excluded_unpacking_after": 59
+  },
+  "scoring_1250_items": {
+    "model_a": {
+      "before_seconds": 1034,
+      "after_seconds": 79.2,
+      "bits_per_byte": {
+        "before": 2.4845,
+        "after": 2.4845
+      },
+      "match_rate": {
+        "before": 0.704,
+        "after": 0.7016
+      }
+    },
+    "model_b": {
+      "before_seconds": null,
+      "after_seconds": 81.2,
+      "bits_per_byte": {
+        "before": 2.4123,
+        "after": 2.4122
+      },
+      "match_rate": {
+        "before": 0.7552,
+        "after": 0.7544
+      }
+    }
+  },
+  "app_job_seconds": {
+    "before_median": 155.3,
+    "after_median": 89.6,
+    "pairs": 3,
+    "pairs_that_went_the_other_way": 1
+  },
+  "rejected": {
+    "torch_compile": {
+      "step_seconds_uncompiled": 0.8003,
+      "step_seconds_compiled": 0.5389,
+      "same_batch_loss_uncompiled": 1.7169864177703857,
+      "same_batch_loss_compiled": 3.068378448486328,
+      "two_gpu_losses_uncompiled": [
+        1.6889,
+        1.6829,
+        1.6773,
+        1.672,
+        1.6668
+      ],
+      "two_gpu_losses_compiled": [
+        2.992,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "sliding_window_attention_seconds": {
+      "full": [
+        0.713,
+        0.7088
+      ],
+      "windowed": [
+        0.9118,
+        0.9113
+      ]
+    },
+    "model_copy_per_gpu_step_seconds": {
+      "data_parallel": 0.7727,
+      "copies": 0.8103
+    },
+    "fused_adamw_step_seconds": {
+      "standard": 0.8003,
+      "fused": 0.7719
+    }
+  }
+}

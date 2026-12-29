@@ -15,6 +15,12 @@ A profiling-first, benchmark-gated performance-engineering skill for Claude Code
 
 The skill uses Tobi Lütke's "10x may be hiding here" framing as an ambition prompt—not a guarantee. It must report honestly when a 10x win does not exist.
 
+## Results
+
+On a real PyTorch project, the wait before training fell from 69 minutes to 85 seconds and scoring became 13x faster. The output checks also caught a fake 1.5x speedup that was computing wrong numbers. Training itself did not get faster.
+
+[Read the case study](docs/case-study/README.md), including the rejected ideas and the limits.
+
 ## Install
 
 Clone this repository, then install it globally:
