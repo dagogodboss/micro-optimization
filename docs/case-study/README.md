@@ -44,4 +44,4 @@ The match rate has a standard error of 0.013, so those differences are noise. In
 - The GPU numbers come from two Tesla T4s, and most were measured once.
 - The 85 s needs data that was prepared earlier, which is a one-time job. Unpacking takes another 59 s, and the old 69 min leaves out that step too.
 - The app times are the median of three before and after pairs on a busy M1 Mac. One pair went the other way.
-- The skill was upgraded for this work, with a step that turns a profile into a ranked todo list. That upgrade is not in this repository yet.
+- The skill was upgraded for this work, with a step that turns a profile into a ranked todo list. That step is now in this repository.
